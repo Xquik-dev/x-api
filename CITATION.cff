@@ -3,9 +3,9 @@ message: If you use Xquik X API alternative agent skill, cite it using this meta
 title: Xquik X API alternative agent skill
 type: software
 abstract: >-
-  X API alternative with pay per use pricing for tweet search, profiles &
-  posts. An agent skill that moves app code from the official X API to Xquik
-  and cuts Twitter API cost.
+  X (Twitter) API alternative with pay per use X API pricing for tweet search.
+  This agent skill moves app code off the official X API to Xquik.
+  It cuts Twitter API cost with an endpoint map and client templates.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -15,8 +15,12 @@ license: MIT
 keywords:
   - Xquik
   - X API alternative
+  - Twitter API alternative
   - X API pricing
+  - Twitter API pricing
   - pay per use
   - Twitter API cost
+  - X API cost
+  - Tweepy alternative
   - agent skill
   - tweepy

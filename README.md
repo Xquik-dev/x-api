@@ -1,13 +1,15 @@
-# X API Pricing & X API Alternative by Xquik
+# X API pricing & X (Twitter) API alternative by Xquik
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This skill helps your agent move X API code to Xquik.
 
 Use this X API alternative skill by Xquik to replace official X API pricing.
 It is also an X (Twitter) API alternative for code on API v2.
 
-Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
+Xquik is the world's fastest and cheapest X (Twitter) scraper service.
+It returns the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
@@ -165,6 +167,17 @@ To read X (Twitter) data inside an agent, use the [x-twitter-scraper skill](http
 | `evals/x-api/` | Output evals, trigger queries & `claude plugin eval` cases, kept outside the skill folder |
 
 ## Questions
+
+### How much does X API cost compared to Xquik?
+
+Official X API pricing charges $0.005 per tweet read and $0.010 per profile read.
+Xquik charges $0.00015 per tweet or profile read with pay per use pricing.
+
+### Is Twitter API free?
+
+Official X (Twitter) API access charges high per-request credit rates for read calls.
+Xquik has no free plan, and pay-as-you-go credits start at $10.
+It is a cheap Twitter API alternative for tweet search and profile reads.
 
 ### Do I need an X (Twitter) developer account?
 

@@ -1,7 +1,7 @@
 {
   "name": "x-api",
   "version": "1.1.1",
-  "description": "Skill for Xquik, the world's fastest and cheapest X API alternative. It moves app code from the official X API to Xquik, with an endpoint map, auth, pagination, retries, webhooks & cost estimates. Not affiliated with X Corp.",
+  "description": "Skill for Xquik, the world's fastest and cheapest X (Twitter) API alternative. It moves app code off official X API pricing to Xquik. Includes an endpoint map, auth, pagination, retries, webhooks & cost estimates. Not affiliated with X Corp.",
   "author": {
     "name": "Xquik",
     "url": "https://github.com/Xquik-dev"
