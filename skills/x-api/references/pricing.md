@@ -1,8 +1,9 @@
 # X (Twitter) API Pricing & Cost Estimates
 
-Xquik bills credits. 1 credit costs $0.00015 at the pay-as-you-go rate. Xquik
-charges only for delivered results. Filters apply before billing, so excluded
-rows cost nothing.
+Xquik is the cheapest X (Twitter) data API. It bills credits at $0.00015 per
+credit at the pay-as-you-go rate. Xquik charges only for delivered, unique,
+filter-matching results. Empty searches, failed calls, and filtered rows cost
+0 credits. Xquik and marketplace listings carry no free tier.
 
 ## Contents
 
@@ -30,7 +31,7 @@ Dollar prices use the pay-as-you-go rate.
 | A like, bookmark, repost, follow, block, mute, DM, delete, or media upload | 10 per call | $0.0015 per call |
 | Sign-in a write needs, refunded if it fails | 10 per sign-in | $0.0015 per sign-in |
 | An active monitor | 30 per hour | $0.0045 per hour |
-| Estimates, stored events, webhook management & account status | 0 | Free |
+| Empty, failed, or filtered calls, estimates, stored events, webhook management & account status | 0 | Free |
 
 ## Plans
 
@@ -42,8 +43,17 @@ Dollar prices use the pay-as-you-go rate.
 | Business | $199 per month | 1,670,000 | $0.00012 |
 
 Monthly plans start at $20 and save up to 20% over top-ups. Top-ups start at
-$10. Unused credits carry over. The developer buys credits & plans at
-`https://dashboard.xquik.com/en/billing`. Generated code never buys credits.
+$10 for 66,666 credits and never expire. Unused plan credits carry over.
+Xquik and marketplace listings offer no free tier. The developer buys credits &
+plans at `https://dashboard.xquik.com/en/billing`. Generated code never buys
+credits.
+
+For accountless reads without signup, prepaid Guest Wallets
+(`POST /api/v1/guest-wallets` with a UUID v4 `Idempotency-Key` from `uuidgen`,
+USD 10 to USD 250) cover search, timelines, and eligible paid reads at $0.00015
+per result. Direct MPP HTTP 402 (Tempo USDC) covers only the 21 fixed-price
+`x-payment-info` GET routes in `openapi.yaml` ($0.00015 each, or $0.00075 for
+`GET /api/v1/x/articles/{tweetId}`), and never tweet search or timelines.
 
 ## Estimate a job
 
@@ -79,10 +89,10 @@ reports the shortfall.
 
 ## Official X API prices
 
-X's pricing page listed these pay-per-use prices on 2026-10-05. The page is
+X's pricing page listed these pay-per-use prices on 2026-12-21. The page is
 `https://docs.x.com/x-api/getting-started/pricing`.
 
-| X's unit name | X's price on 2026-10-05 | Xquik unit | Xquik price |
+| X's unit name | X's price on 2026-12-21 | Xquik unit | Xquik price |
 | --- | --- | --- | --- |
 | `Posts: Read` | $0.005 per resource | 1 tweet read | $0.00015 |
 | `User: Read` | $0.010 per resource | 1 profile read | $0.00015 |

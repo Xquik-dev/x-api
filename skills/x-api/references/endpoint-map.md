@@ -8,7 +8,7 @@ Every Xquik endpoint starts at `https://xquik.com/api/v1`.
 - Tweets
 - Users
 - Lists, Spaces & trends
-- Reads that need a connected X account
+- Account-scoped endpoints
 - Writes
 - Streams
 - Parameter names
@@ -95,21 +95,22 @@ Profile filters apply before billing. They are `minFollowers`,
 | `GET /2/spaces/search` | `GET /x/spaces/search` | `q` (required), `pageSize` (1 to 100), `cursor` | `spaces`, `has_next_page`, `next_cursor` |
 | `GET /2/trends/by/woeid/:woeid` | `GET /x/trends` | `woeid` (default 1, worldwide), `count` (1 to 50, default 30) | `trends`, `count`, `woeid` |
 
-## Reads that need a connected X account
+## Account-scoped endpoints
 
 | Official X API v2 | Xquik | Inputs | Output |
 | --- | --- | --- | --- |
-| `GET /2/users/:id/timelines/reverse_chronological` | `GET /x/timeline` | `cursor` | Tweets page |
-| `GET /2/users/:id/bookmarks` | `GET /x/bookmarks` | `folderId`, `cursor` | Tweets page |
-| `GET /2/users/:id/liked_tweets` | `GET /x/users/{id}/likes` | `pageSize` (1 to 100), `cursor`. The account's own likes only | Tweets page |
-| `GET /2/tweets/:id/liking_users` | `GET /x/tweets/{id}/favoriters` | `pageSize` (1 to 200), `cursor` | Users page |
-| `GET /2/dm_conversations/with/:participant_id/dm_events` | `GET /x/dm/{userId}/history` | `account` (required), `cursor` | `messages`, `has_next_page`, `next_cursor` |
-| `GET /2/users/me` | `GET /x/accounts` | None | `accounts`, the connected X accounts |
-
-The timeline, bookmarks, likes & likers endpoints return
-`424 account_required` without a connected X account.
+| `GET /2/users/:id/timelines/reverse_chronological` | `GET /x/timeline` | `cursor`. Account-scoped home timeline | Tweets page |
+| `GET /2/users/:id/bookmarks` | `GET /x/bookmarks` | `folderId`, `cursor`. Account-scoped bookmarks | Tweets page |
+| `GET /2/users/:id/liked_tweets` | `GET /x/users/{id}/likes` | `pageSize` (1 to 100), `cursor`. Account-scoped owner likes | Tweets page |
+| `GET /2/tweets/:id/liking_users` | `GET /x/tweets/{id}/favoriters` | `pageSize` (1 to 200), `cursor`. Account-scoped authored tweet likers | Users page |
+| `GET /2/dm_conversations/with/:participant_id/dm_events` | `GET /x/dm/{userId}/history` | `account` (required), `cursor`. Account-scoped DM history | `messages`, `has_next_page`, `next_cursor` |
+| `GET /2/users/me` | `GET /x/accounts` | None | `accounts`, connected X accounts for writes |
 
 ## Writes
+
+Public reads run on Xquik's own infrastructure without a connected X account.
+Connected X accounts serve only posting and write actions. Call `GET /x/accounts`
+to list connected X accounts available for writes.
 
 Every write names the connected X account in `account` & sends an
 `Idempotency-Key` header. Every write returns a write action with `status`,
