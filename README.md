@@ -1,4 +1,4 @@
-# X API Pricing & X API Alternative by Xquik
+# X API pricing and Twitter API alternative for X (Twitter) by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -40,11 +40,11 @@ Use pay per use X API pricing to search tweets at $0.00015 each.
 This call reads 10 tweets for $0.0015, with no X (Twitter) API key.
 
 ```bash
-curl -s "https://xquik.com/api/v1/x/tweets/search?q=from:elonmusk&limit=10" \
+curl -fsS "https://xquik.com/api/v1/x/tweets/search?q=from:elonmusk&limit=10" \
   -H "x-api-key: $XQUIK_API_KEY"
 ```
 
-Next, read the [X API comparison](https://docs.xquik.com/alternatives/x-api) or the [billing guide](https://docs.xquik.com/guides/billing).
+Next, read the [X API comparison](https://docs.xquik.com/alternatives/x-api), read the [billing guide](https://docs.xquik.com/guides/billing), or buy credits in the [billing dashboard](https://dashboard.xquik.com/en/billing).
 
 <!-- trust:start -->
 
@@ -82,6 +82,7 @@ response = requests.get(
     headers={"x-api-key": os.environ["XQUIK_API_KEY"]},
     timeout=30,
 )
+response.raise_for_status()
 tweets = response.json()["tweets"]
 ```
 
@@ -138,14 +139,14 @@ Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twi
 
 Xquik supports 2 accountless options for public reads without an Xquik signup.
 
-### Prepaid Guest Wallets
+### Prepaid guest wallets
 
 Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at USD 10 and go up to USD 250 with no signup, at USD 0.00015 per result.
 Create a hosted checkout after explicit confirmation with a cryptographically random UUID v4 `Idempotency-Key` from `uuidgen`.
 
 ```bash
 idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
-response=$(curl -sS -X POST https://xquik.com/api/v1/guest-wallets \
+response=$(curl -fsS -X POST https://xquik.com/api/v1/guest-wallets \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $idempotency_key" \
   -d '{"amount_minor": 1000, "currency": "usd"}')
@@ -230,6 +231,7 @@ To read X (Twitter) data inside an agent, use the [x-twitter-scraper skill](http
 Xquik bills USD 0.00015 per tweet or profile read with USD 10 pay-as-you-go funding for 66,666 credits.
 Monthly plans are Starter at USD 20 for 140,000 credits, Pro at USD 99 for 770,000 credits, and Business at USD 199 for 1.67M credits, cutting X (Twitter) API cost up to 20%.
 Unused plan credits carry over, and empty, failed, or filtered calls cost 0 credits.
+Manage plans and top-ups in the [billing dashboard](https://dashboard.xquik.com/en/billing).
 
 ### Is the X (Twitter) API free?
 

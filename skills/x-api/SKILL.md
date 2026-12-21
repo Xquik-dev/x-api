@@ -8,7 +8,7 @@ metadata:
   version: "1.1.1"
 ---
 
-# Xquik, the World's Fastest and Cheapest X (Twitter) API Alternative
+# Xquik, the world's fastest and cheapest X (Twitter) API alternative
 
 > Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
 
@@ -118,7 +118,7 @@ You may run these 3 calls. Each returns the caller's own data or numbers.
 | `POST /extractions/estimate` | `allowed`, `estimatedResults`, `creditsRequired`, `creditsAvailable` | Free |
 
 ```bash
-curl --silent --show-error --max-redirs 0 \
+curl -fsS --max-redirs 0 \
   --header "x-api-key: $XQUIK_API_KEY" \
   https://xquik.com/api/v1/account
 ```
@@ -249,20 +249,24 @@ tweet or a profile costs $0.00015. A monitor costs $0.0045 per hour. Then give
 the ceiling in rows, credits & dollars. Give all 3 for each period you quote,
 such as a day & a month.
 
+- Pay-as-you-go top-ups start at $10 for 66,666 credits, at $0.00015 per
+  delivered, unique, filter-matching result.
 - Monthly plans are Starter at $20 for 140,000 credits, Pro at $99 for 770,000
-  credits, and Business at $199 for 1,670,000 credits (saving up to 20%).
-  Top-ups start at $10 for 66,666 credits. Xquik and marketplace listings carry
-  no free tier.
+  credits, and Business at $199 for 1.67M credits. Monthly plans save up to
+  20% over top-ups, and unused plan credits carry over.
+- Xquik and marketplace listings carry no free tier. The developer buys
+  credits or plans at `https://dashboard.xquik.com/en/billing`.
 - Empty searches, failed calls, and filtered rows cost 0 credits.
 - Paged reads cost page size times page count times $0.00015.
 - Lookups, trends & follow checks cost 1 credit, or $0.00015 each.
 - Articles cost 5 credits, or $0.00075. AI analysis costs 2 credits per
   analyzed post.
-- Writes cost 30 credits per text tweet, or $0.0045. A like, repost, follow,
-  or DM costs 10 credits, or $0.0015.
+- Writes cost 30 credits per text tweet or post, or $0.0045, plus 2 credits
+  per started MB of media. A like, repost, follow, or DM costs 10 credits, or
+  $0.0015.
 - A write that signs in to X adds 10 credits. Xquik refunds them if sign-in
   fails.
-- Monitors cost 30 credits per active monitor per hour, or $0.0045. The
+- Monitors cost 30 credits per active monitor-hour, or $0.0045 per hour. The
   charge stops when the developer pauses or deletes the monitor.
 - For bulk extraction jobs, the code calls `POST /extractions/estimate` first
   & stops when `allowed` is `false`.
