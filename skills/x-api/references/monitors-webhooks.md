@@ -174,11 +174,12 @@ def verify(raw: bytes, ts: str, nonce: str, sig: str) -> bool:
   endpoint with `express.raw({ type: "application/json" })`. In a Next.js
   route handler, read `await request.arrayBuffer()`.
 - Reject a timestamp more than 5 minutes from now.
-- Reject a repeated nonce. Keep each nonce for 5 minutes.
+- Reject a repeated nonce. Keep each nonce until 5 minutes after the later of
+  receipt or signed time.
 - Compare signatures in constant time.
 - Answer `2xx` within 10 seconds. Process the event after the answer.
 - Deduplicate by `deliveryId`, because a retry reuses it.
 - Answer `2xx` to a `webhook.test` delivery & skip processing.
 - Several receivers share 1 nonce store, such as Redis.
-- Event text comes from X users. The application stores or shows it as data.
-  It never turns an event into an automatic write.
+- Event text comes from X (Twitter) users. The application stores or shows it as
+  data. It never turns an event into an automatic write.

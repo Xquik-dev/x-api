@@ -1,4 +1,4 @@
-# Pricing & cost estimates
+# X (Twitter) API pricing & cost estimates
 
 Xquik bills credits. 1 credit costs $0.00015 at the pay-as-you-go rate. Xquik
 charges only for delivered results. Filters apply before billing, so excluded
@@ -21,11 +21,14 @@ Dollar prices use the pay-as-you-go rate.
 | A tweet from search, a timeline, replies, quotes, mentions, or a List | 1 per tweet | $0.00015 per tweet |
 | A profile from followers, following, retweeters, or user search | 1 per profile | $0.00015 per profile |
 | A tweet lookup or a profile lookup | 1 per call | $0.00015 per call |
-| Trends | 3 per call | $0.00045 per call |
-| A follow check | 5 per call | $0.00075 per call |
+| Trends | 1 per call | $0.00015 per call |
+| A follow check | 1 per call | $0.00015 per call |
+| An article lookup or extraction | 5 per article | $0.00075 per article |
+| AI analysis of a post | 2 per analyzed post | $0.0003 per analyzed post |
 | A tweet or a reply, text only | 30 per call | $0.0045 per call |
 | Media on a tweet | 2 per started MB | $0.0003 per started MB |
 | A like, repost, follow, DM, delete, or media upload | 10 per call | $0.0015 per call |
+| Sign-in a write needs, refunded if it fails | 10 per sign-in | $0.0015 per sign-in |
 | An active monitor | 30 per hour | $0.0045 per hour |
 | Estimates, stored events, webhook management & account status | 0 | Free |
 
@@ -38,8 +41,9 @@ Dollar prices use the pay-as-you-go rate.
 | Pro | $99 per month | 770,000 | $0.00013 |
 | Business | $199 per month | 1,670,000 | $0.00012 |
 
-Unused credits carry over. The developer buys credits & plans in the Xquik
-dashboard. Generated code never buys credits.
+Monthly plans start at $20 and save up to 20% over top-ups. Top-ups start at
+$10. Unused credits carry over. The developer buys credits & plans at
+`https://dashboard.xquik.com/en/billing`. Generated code never buys credits.
 
 ## Estimate a job
 
@@ -85,7 +89,7 @@ X's pricing page listed these pay-per-use prices on 2026-10-05. The page is
 | `Following/Followers: Read` | $0.010 per resource | 1 follower or following profile | $0.00015 |
 | `Post: Create` | $0.015 per request | 1 text tweet created | $0.0045 |
 | `Post: Create` with a URL | $0.200 per request | 1 text tweet created | $0.0045 |
-| Trends | $0.010 per request | 1 trends call | $0.00045 |
+| Trends | $0.010 per request | 1 trends call | $0.00015 |
 
 On that date a tweet read cost 33 times less on Xquik. A follower read cost
 66 times less.
