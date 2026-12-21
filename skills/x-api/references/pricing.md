@@ -27,7 +27,7 @@ Dollar prices use the pay-as-you-go rate.
 | AI analysis of a post | 2 per analyzed post | $0.0003 per analyzed post |
 | A tweet or a reply, text only | 30 per call | $0.0045 per call |
 | Media on a tweet | 2 per started MB | $0.0003 per started MB |
-| A like, repost, follow, DM, delete, or media upload | 10 per call | $0.0015 per call |
+| A like, bookmark, repost, follow, block, mute, DM, delete, or media upload | 10 per call | $0.0015 per call |
 | Sign-in a write needs, refunded if it fails | 10 per sign-in | $0.0015 per sign-in |
 | An active monitor | 30 per hour | $0.0045 per hour |
 | Estimates, stored events, webhook management & account status | 0 | Free |

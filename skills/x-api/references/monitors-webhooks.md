@@ -59,7 +59,13 @@ Both return `id`, `eventTypes`, `isActive`, `createdAt` & `nextBillingAt`.
 | --- | --- |
 | Tweets | `tweet.new`, `tweet.reply`, `tweet.retweet`, `tweet.quote` |
 | Tweet content | `tweet.media`, `tweet.link`, `tweet.poll`, `tweet.mention`, `tweet.hashtag`, `tweet.longform` |
-| Profile changes | `profile.bio.changed`, `profile.name.changed`, `profile.avatar.changed`, `profile.username.changed` |
+| Profile changes | 11 `profile.*` types such as `profile.bio.changed`, `profile.name.changed`, `profile.avatar.changed`, `profile.username.changed` |
+| Activity | `tweet.deleted`, `broadcast.started`, `space.started` |
+| Follows & followers | `following.added`, `following.removed`, `follower.added`, `follower.removed` |
+| Counts | `profile.followers.changed`, `profile.following.changed` |
+
+Account monitors take all 30 types. Keyword monitors take the 10 tweet types.
+Post monitors (`POST /monitors/posts`) take 10 `post.*` types.
 
 Xquik stores & delivers only the subscribed types. `tweet.new` covers
 original tweets only. An account monitor watches that account's own tweets &
