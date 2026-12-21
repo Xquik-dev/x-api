@@ -8,6 +8,7 @@ Every Xquik endpoint starts at `https://xquik.com/api/v1`.
 - Tweets
 - Users
 - Lists, Spaces & trends
+- Account-scoped endpoints
 - Writes
 - Streams
 - Parameter names
@@ -93,6 +94,17 @@ Profile filters apply before billing. They are `minFollowers`,
 | `GET /2/spaces/:id` | `GET /x/spaces/{id}` | Space ID | `space` |
 | `GET /2/spaces/search` | `GET /x/spaces/search` | `q` (required), `pageSize` (1 to 100), `cursor` | `spaces`, `has_next_page`, `next_cursor` |
 | `GET /2/trends/by/woeid/:woeid` | `GET /x/trends` | `woeid` (default 1, worldwide), `count` (1 to 50, default 30) | `trends`, `count`, `woeid` |
+
+## Account-scoped endpoints
+
+| Official X API v2 | Xquik | Inputs | Output |
+| --- | --- | --- | --- |
+| `GET /2/users/:id/timelines/reverse_chronological` | `GET /x/timeline` | `cursor`. Account-scoped home timeline | Tweets page |
+| `GET /2/users/:id/bookmarks` | `GET /x/bookmarks` | `folderId`, `cursor`. Account-scoped bookmarks | Tweets page |
+| `GET /2/users/:id/liked_tweets` | `GET /x/users/{id}/likes` | `pageSize` (1 to 100), `cursor`. Account-scoped owner likes | Tweets page |
+| `GET /2/tweets/:id/liking_users` | `GET /x/tweets/{id}/favoriters` | `pageSize` (1 to 200), `cursor`. Account-scoped authored tweet likers | Users page |
+| `GET /2/dm_conversations/with/:participant_id/dm_events` | `GET /x/dm/{userId}/history` | `account` (required), `cursor`. Account-scoped DM history | `messages`, `has_next_page`, `next_cursor` |
+| `GET /2/users/me` | `GET /x/accounts` | None | `accounts`, connected X accounts for writes |
 
 ## Writes
 
