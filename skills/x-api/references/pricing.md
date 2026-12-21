@@ -1,4 +1,4 @@
-# X (Twitter) API pricing & cost estimates
+# X (Twitter) API Pricing & Cost Estimates
 
 Xquik bills credits. 1 credit costs $0.00015 at the pay-as-you-go rate. Xquik
 charges only for delivered results. Filters apply before billing, so excluded

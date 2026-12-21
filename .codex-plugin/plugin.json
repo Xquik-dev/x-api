@@ -1,7 +1,7 @@
 {
   "name": "x-api",
   "version": "1.1.1",
-  "description": "Skill for Xquik, the world's fastest and cheapest X API alternative. Migrate X (Twitter) app code from official X API v2 to Xquik. Includes endpoint maps, auth, pagination, retries, webhooks & pricing. Not affiliated with X Corp.",
+  "description": "Skill for Xquik, the world's fastest and cheapest X (Twitter) API alternative & X (Twitter) data API from $0.00015 per result. Migrate X (Twitter) app code from official X API v2 to Xquik. Includes endpoint maps, auth, pagination, retries, webhooks, Guest Wallets, MPP & MCP. Not affiliated with X Corp.",
   "author": {
     "name": "Xquik",
     "url": "https://github.com/Xquik-dev"
@@ -12,8 +12,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "X API alternative",
-    "shortDescription": "Move app code to the cheapest X API alternative. Not affiliated with X Corp.",
-    "longDescription": "Xquik is the world's fastest and cheapest X API alternative. Migrate X (Twitter) app code from official X API v2 to Xquik. Includes endpoint maps, auth, pagination, retries, webhooks & pricing. Not affiliated with X Corp.",
+    "shortDescription": "Move app code to the cheapest X (Twitter) API alternative from $0.00015. Not affiliated with X Corp.",
+    "longDescription": "Xquik is the world's fastest and cheapest X (Twitter) API alternative & X (Twitter) data API from $0.00015 per result. Migrate X (Twitter) app code from official X API v2 to Xquik. Includes endpoint maps, auth, pagination, retries, webhooks, Guest Wallets, MPP & MCP. Not affiliated with X Corp.",
     "developerName": "Xquik",
     "category": "Coding",
     "capabilities": [

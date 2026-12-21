@@ -6,7 +6,7 @@
 This skill helps your agent move X API code to Xquik.
 
 Use this X API alternative skill by Xquik to replace official X API pricing.
-It is also an X (Twitter) API alternative for code on API v2.
+It moves API v2 code to the Xquik X (Twitter) data API.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -26,6 +26,7 @@ npx skills@1.7.0 add Xquik-dev/x-api
 ```
 
 The skill works in Claude Code, Codex, Cursor & other Agent Skills readers.
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 Create an API key in the [Xquik dashboard](https://dashboard.xquik.com/en/api-keys).
 Then set it in your shell.
 
@@ -113,6 +114,16 @@ On that date, a tweet read cost 33 times less on Xquik.
 - Tweets & posts arrive with the author inline, so you drop `expansions`.
 - Search accepts `query`, `max_results` & `sort_order` as aliases.
 
+## Accountless access & MCP server
+
+Xquik supports 2 accountless options for public reads without an Xquik signup.
+
+- Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at $10 & bill $0.00015 per result.
+- Direct [MPP](https://docs.xquik.com/mpp/quickstart) pays per call over HTTP 402 with Tempo USDC.
+
+Add the remote Xquik MCP server at `https://xquik.com/mcp` for AI agents.
+Read the [MCP guide](https://docs.xquik.com/mcp/overview) for OAuth 2.1 & API key setup.
+
 ## Tasks to give your agent
 
 ```text
@@ -194,13 +205,14 @@ Code you port calls Xquik's REST API, not the official X API.
 - [X (Twitter) scraper API & X (Twitter) MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST & Skill setup.
 - X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go) & [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby).
 - X (Twitter) API SDKs for [Java](https://github.com/Xquik-dev/x-twitter-scraper-java), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp) & [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
-- [Twitter CLI & X CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) and [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) with tested examples.
+- [Twitter CLI & X (Twitter) CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) and [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) with tested examples.
 - Twitter agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
 - [X (Twitter) API documentation source](https://github.com/Xquik-dev/xquik-docs) with every public page.
 - Twitter integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack) & [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik).
 - Twitter integrations for [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase) & [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
 - X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
 - [Xquik X API & Twitter scraper](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
+- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
 ## Create a support ticket
 
