@@ -12,7 +12,10 @@
   "license": "MIT",
   "keywords": [
     "x-api",
+    "x-api-pricing",
     "x-api-alternative",
+    "twitter-api-pricing",
+    "twitter-api-cost",
     "twitter-api-alternative",
     "cheapest-x-api-alternative",
     "fastest-x-api-alternative",
@@ -21,6 +24,7 @@
     "twitter-api-v2",
     "x-api-migration",
     "tweet-search-api",
+    "search-tweets",
     "webhooks",
     "agent-skill",
     "xquik"
