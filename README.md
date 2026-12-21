@@ -1,4 +1,4 @@
-# X API pricing and Twitter API alternative for X (Twitter) by Xquik
+# X API pricing, X API alternative, and Twitter API skill for X (Twitter) by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
