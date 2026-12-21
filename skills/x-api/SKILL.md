@@ -59,9 +59,19 @@ X API. It also starts new integrations on Xquik.
 
 Put the base URL in the client. Callers pass only the path after `/api/v1`.
 
-Public reads need no connected X account. Writes & private reads require a
-connected X account. The developer connects it at
-`https://dashboard.xquik.com/en/x-accounts`. The request names it in `account`.
+Public reads and monitors run on Xquik's own infrastructure without a connected
+X account. Connected X accounts serve only posting and write actions. The
+developer connects an account at `https://dashboard.xquik.com/en/x-accounts` and
+names it in `account`.
+
+For accountless public reads without signup, prepaid Guest Wallets
+(`POST /api/v1/guest-wallets` with a UUID v4 `Idempotency-Key` from `uuidgen`,
+USD 10 to USD 250) cover search, timelines, and eligible paid reads. Direct MPP
+HTTP 402 (Tempo USDC) covers only the 21 fixed-price `x-payment-info` GET routes
+in `openapi.yaml` and never tweet search or timelines. Remote MCP is available
+at `https://xquik.com/mcp`. For teams migrating from TwitterAPI.io after its
+2026-12-19 shutdown (`410 service_discontinued`), Xquik keeps the same
+`x-api-key` header and `next_cursor` pagination with 0 credits on empty calls.
 
 ## Authentication
 
@@ -239,7 +249,11 @@ tweet or a profile costs $0.00015. A monitor costs $0.0045 per hour. Then give
 the ceiling in rows, credits & dollars. Give all 3 for each period you quote,
 such as a day & a month.
 
-- Monthly plans start at $20 and save up to 20%. Top-ups start at $10.
+- Monthly plans are Starter at $20 for 140,000 credits, Pro at $99 for 770,000
+  credits, and Business at $199 for 1,670,000 credits (saving up to 20%).
+  Top-ups start at $10 for 66,666 credits. Xquik and marketplace listings carry
+  no free tier.
+- Empty searches, failed calls, and filtered rows cost 0 credits.
 - Paged reads cost page size times page count times $0.00015.
 - Lookups, trends & follow checks cost 1 credit, or $0.00015 each.
 - Articles cost 5 credits, or $0.00075. AI analysis costs 2 credits per
