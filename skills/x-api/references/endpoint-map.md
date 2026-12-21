@@ -122,11 +122,18 @@ Every write names the connected X account in `account` & sends an
 | `DELETE /2/tweets/:id` | `DELETE /x/tweets/{id}` | `account` |
 | `POST /2/users/:id/likes` | `POST /x/tweets/{id}/like` | `account` |
 | `DELETE /2/users/:id/likes/:tweet_id` | `DELETE /x/tweets/{id}/like` | `account` |
+| `POST /2/users/:id/bookmarks` | `POST /x/tweets/{id}/bookmark` | `account` |
+| `DELETE /2/users/:id/bookmarks/:tweet_id` | `DELETE /x/tweets/{id}/bookmark` | `account` |
 | `POST /2/users/:id/retweets` | `POST /x/tweets/{id}/retweet` | `account` |
 | `DELETE /2/users/:id/retweets/:source_tweet_id` | `DELETE /x/tweets/{id}/retweet` | `account` |
 | `POST /2/users/:id/following` | `POST /x/users/{id}/follow` | `account` |
 | `DELETE /2/users/:source_user_id/following/:target_user_id` | `DELETE /x/users/{id}/follow` | `account` |
+| `POST /2/users/:id/blocking` | `POST /x/users/{id}/block` | `account` |
+| `DELETE /2/users/:source_user_id/blocking/:target_user_id` | `DELETE /x/users/{id}/block` | `account` |
+| `POST /2/users/:id/muting` | `POST /x/users/{id}/mute` | `account` |
+| `DELETE /2/users/:source_user_id/muting/:target_user_id` | `DELETE /x/users/{id}/mute` | `account` |
 | `POST /2/dm_conversations/with/:participant_id/messages` | `POST /x/dm/{userId}` | `account`, `text` |
+| Delete a DM on the acting account's side | `DELETE /x/dm/{userId}/messages/{messageId}` | `account` query parameter |
 | `POST /2/media/upload` | `POST /x/media` | JSON `account`, `url`, or multipart `account`, `file` |
 
 The official API puts the acting user's ID in the path. Xquik puts the target
@@ -192,10 +199,8 @@ with a default.
 These official calls have no Xquik endpoint.
 
 - Tweet counts, such as `GET /2/tweets/counts/recent`
-- Mutes & blocks
 - List creation & editing
 - Hiding replies
-- Adding or removing bookmarks
 - Compliance jobs
 
 Tell the developer which calls stay unmapped. They keep those calls on the
