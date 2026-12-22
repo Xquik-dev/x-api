@@ -64,13 +64,15 @@ Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/b
 
 ## Cut X (Twitter) API cost when you leave tweepy
 
-This tweepy call reads from the official X API at $0.005 per tweet.
+This tweepy call reads from the official X API at USD 0.005 per tweet.
 
 ```python
 client.search_recent_tweets(query="from:elonmusk", max_results=10)
 ```
 
-The skill rewrites it as an Xquik call at $0.00015 per tweet.
+The skill rewrites it as an Xquik call at USD 0.00015 per tweet.
+
+### Python (`requests`)
 
 ```python
 import os
@@ -83,16 +85,57 @@ response = requests.get(
     timeout=30,
 )
 response.raise_for_status()
-tweets = response.json()["tweets"]
+page = response.json()
+tweets = page["tweets"]
+next_cursor = page["next_cursor"]
+```
+
+### TypeScript (`fetch`)
+
+```ts
+const url = new URL("https://xquik.com/api/v1/x/tweets/search");
+url.searchParams.set("q", "from:elonmusk");
+url.searchParams.set("limit", "10");
+
+const response = await fetch(url, {
+  headers: { "x-api-key": process.env.XQUIK_API_KEY ?? "" },
+});
+if (!response.ok) {
+  throw new Error(`${response.status}: ${await response.text()}`);
+}
+const { tweets, has_next_page, next_cursor } = await response.json();
+```
+
+### Remote MCP (`execute`)
+
+Connect `https://xquik.com/mcp`, then run the same search through the Code Mode `execute` tool.
+
+```js
+async () => xquik.request({
+  path: "/api/v1/x/tweets/search",
+  query: { q: "from:elonmusk", limit: 10 },
+})
 ```
 
 ## Why Xquik is the cheapest X API alternative
 
-Official X (Twitter) API pricing charges USD 0.005 per tweet read.
+Official X (Twitter) API pricing charges USD 0.005 per post read.
 A tweet or a profile costs USD 0.00015 on Xquik.
 You pay only for delivered, unique, filter-matching results.
 Empty filtered searches, invalid inputs, and failed calls cost 0 credits.
 Xquik and marketplace listings carry no free tier.
+
+### Provider comparison
+
+| Provider | Tweet read pricing | Monthly commitment | Empty search billing | Status and access |
+| --- | --- | --- | --- | --- |
+| Xquik | USD 0.00015 PAYG (USD 0.15 per 1,000), down to USD 0.119 per 1,000 on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | 0 credits | Live. Public reads run on Xquik's own infrastructure with 1 API key, 8 SDKs, CLI, and remote MCP |
+| Official X API pay-per-use | USD 0.005 per post read (USD 5.00 per 1,000), USD 0.010 per user or follower | None, up to 3,000,000 monthly post reads before Enterprise | Per-resource billing | Live on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) (verified 2026-12-21). Requires an X (Twitter) developer account |
+| Official X API Basic (legacy tier) | Fixed monthly bundle | USD 200 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits ([Basic notice](https://devcommunity.x.com/t/266305)) |
+| Official X API Pro (legacy tier) | Fixed monthly bundle | USD 5,000 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits ([Pro notice](https://devcommunity.x.com/t/273255)) |
+| TwitterAPI.io | Previously USD 0.00015 per tweet | Discontinued | Previously USD 0.00015 minimum per empty call | Permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`) |
+
+### Action prices versus the official X API
 
 | What you read or do | Xquik PAYG | Official X API on 2026-12-21 |
 | --- | --- | --- |
@@ -106,7 +149,7 @@ The official prices come from the [X (Twitter) pricing page](https://docs.x.com/
 X (Twitter) names these units `Posts: Read`, `User: Read`, `Following/Followers: Read`, `Post: Create` & Trends.
 Check that page for today's prices.
 
-On that date, a tweet read cost 33 times less on Xquik.
+On that date, a tweet read cost 33 times less on Xquik, and a follower read cost 66 times less.
 
 | Plan or operation | Price or credit cost | Effective rate | Notes |
 | --- | --- | --- | --- |
@@ -122,14 +165,52 @@ On that date, a tweet read cost 33 times less on Xquik.
 
 ## Migrating from TwitterAPI.io
 
-TwitterAPI.io permanently shut down on 2026-12-19 (`410 service_discontinued`).
-Xquik is the fastest drop-in replacement with the same `x-api-key` header and `next_cursor` pagination at USD 0.00015 per unique, delivered, filter-matching result.
-Unlike TwitterAPI.io's prior empty-call minimum, Xquik bills 0 credits on empty searches, failed calls, and filtered rows.
-Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io).
+TwitterAPI.io permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`).
+Xquik is the fastest drop-in TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
+Keep your `x-api-key` header, `query` (or `q`), `queryType`, `cursor`, `has_next_page`, and `next_cursor` flow, and pay 0 credits on empty searches instead of TwitterAPI.io's prior USD 0.00015 empty-call minimum.
+
+| Shut-down TwitterAPI.io endpoint | Xquik drop-in endpoint (`https://xquik.com/api/v1`) | Key parameters |
+| --- | --- | --- |
+| `GET /twitter/tweet/advanced_search` | `GET /x/tweets/search` | `q` (or `query`), `queryType` (`Latest` or `Top`), `limit`, `cursor` |
+| `GET /twitter/tweets` | `GET /x/tweets` | `ids` (comma-separated tweet IDs) |
+| `GET /twitter/tweet/replies` | `GET /x/tweets/{id}/replies` | `pageSize`, `sort`, `sinceTime`, `untilTime`, `cursor` |
+| `GET /twitter/tweet/quotes` | `GET /x/tweets/{id}/quotes` | `pageSize`, `sinceTime`, `untilTime`, `cursor` |
+| `GET /twitter/tweet/thread_context` | `GET /x/tweets/{id}/thread` | `pageSize`, `cursor` |
+| `GET /twitter/tweet/retweeters` | `GET /x/tweets/{id}/retweeters` | `pageSize`, `cursor` |
+| `GET /twitter/user/info` | `GET /x/users/{id}` | Username or numeric user ID in path |
+| `GET /twitter/user/batch_info_by_ids` | `GET /x/users/batch` | `ids` or `usernames` (comma-separated) |
+| `GET /twitter/user/last_tweets` | `GET /x/users/{id}/tweets` | `pageSize`, `includeReplies`, `sinceTime`, `untilTime`, `cursor` |
+| `GET /twitter/user/mentions` | `GET /x/users/{id}/mentions` | `pageSize`, `sinceTime`, `untilTime`, `cursor` |
+| `GET /twitter/user/followers` | `GET /x/users/{id}/followers` | `pageSize`, `cursor`, profile filters |
+| `GET /twitter/user/followings` | `GET /x/users/{id}/following` | `pageSize`, `cursor`, profile filters |
+| `GET /twitter/user/search` | `GET /x/users/search` | `q`, `pageSize`, `cursor` |
+| `GET /twitter/user/check_follow_relationship` | `GET /x/followers/check` | `source`, `target` |
+| `GET /twitter/trends` | `GET /x/trends` | `woeid`, `count` |
+| `GET /twitter/article` | `GET /x/articles/{tweetId}` | Tweet ID in path (5 credits) |
+| `POST /oapi/tweet_filter/add_rule` | `POST /monitors/keywords` & `POST /webhooks` | `query`, `eventTypes`, signed HMAC-SHA256 webhooks or `GET /events/stream` |
+| `POST /oapi/x_user_stream/add_user_to_monitor_tweet` | `POST /monitors` & `POST /webhooks` | `username`, `eventTypes` |
+| `POST /twitter/create_tweet_v2` | `POST /x/tweets` | `account`, `text`, required dynamic UUID v4 `Idempotency-Key` header (reuse the same key on retries) |
+
+Swap the base URL and path in 1 line.
+
+```bash
+# Before (discontinued on 2026-12-19, returns HTTP 410 service_discontinued)
+# curl -fsS "https://api.twitterapi.io/twitter/tweet/advanced_search?query=from:NASA&queryType=Latest" -H "x-api-key: $OLD_KEY"
+
+# After (Xquik drop-in replacement, 0 credits on empty results)
+curl -fsS --get "https://xquik.com/api/v1/x/tweets/search" \
+  -H "x-api-key: $XQUIK_API_KEY" \
+  --data-urlencode "q=from:NASA" \
+  --data-urlencode "queryType=Latest" \
+  --data-urlencode "limit=20"
+```
+
+Read the full [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io).
 
 ## Why Xquik is the fastest X API alternative
 
-- Public reads run on Xquik's own infrastructure with 1 API key. You need no X account or X (Twitter) developer account.
+- Public reads and search run on Xquik's own infrastructure with 1 API key. You need no X account or X (Twitter) developer account.
+- Connected X accounts serve only posting and write actions.
 - Xquik's Twitter rate limit is 500 reads per second per account.
 - Monitors check every second & push signed webhooks.
 - Tweets & posts arrive with the author inline, so you drop `expansions`.
