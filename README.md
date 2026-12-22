@@ -1,4 +1,4 @@
-# X API pricing, X (Twitter) API alternative, and migration skill by Xquik
+# X API pricing, X API alternative, and Twitter API skill for X (Twitter) by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -117,7 +117,7 @@ async () => xquik.request({
 })
 ```
 
-## Why Xquik is the cheapest X (Twitter) API alternative
+## Why Xquik is the cheapest X API alternative
 
 Official X (Twitter) API pricing charges USD 0.005 per post read.
 A tweet or a profile costs USD 0.00015 on Xquik.
@@ -131,8 +131,8 @@ Xquik and marketplace listings carry no free tier.
 | --- | --- | --- | --- | --- |
 | Xquik | USD 0.00015 PAYG (USD 0.15 per 1,000), down to USD 0.119 per 1,000 on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | 0 credits | Live. Public reads run on Xquik's own infrastructure with 1 API key, 8 SDKs, CLI, and remote MCP |
 | Official X API pay-per-use | USD 0.005 per post read (USD 5.00 per 1,000), USD 0.010 per user or follower | None, up to 3,000,000 monthly post reads before Enterprise | Per-resource billing | Live on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) (verified 2026-12-21). Requires an X (Twitter) developer account |
-| Official X API Basic (legacy tier) | Fixed monthly bundle | USD 200 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) |
-| Official X API Pro (legacy tier) | Fixed monthly bundle | USD 5,000 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) |
+| Official X API Basic (legacy tier) | Fixed monthly bundle | USD 200 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits ([Basic notice](https://devcommunity.x.com/t/266305)) |
+| Official X API Pro (legacy tier) | Fixed monthly bundle | USD 5,000 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits ([Pro notice](https://devcommunity.x.com/t/273255)) |
 | TwitterAPI.io | Previously USD 0.00015 per tweet | Discontinued | Previously USD 0.00015 minimum per empty call | Permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`) |
 
 ### Action prices versus the official X API
@@ -189,7 +189,7 @@ Keep your `x-api-key` header, `query` (or `q`), `queryType`, `cursor`, `has_next
 | `GET /twitter/article` | `GET /x/articles/{tweetId}` | Tweet ID in path (5 credits) |
 | `POST /oapi/tweet_filter/add_rule` | `POST /monitors/keywords` & `POST /webhooks` | `query`, `eventTypes`, signed HMAC-SHA256 webhooks or `GET /events/stream` |
 | `POST /oapi/x_user_stream/add_user_to_monitor_tweet` | `POST /monitors` & `POST /webhooks` | `username`, `eventTypes` |
-| `POST /twitter/create_tweet_v2` | `POST /x/tweets` | `account`, `text`, `Idempotency-Key` header |
+| `POST /twitter/create_tweet_v2` | `POST /x/tweets` | `account`, `text`, required dynamic UUID v4 `Idempotency-Key` header (reuse the same key on retries) |
 
 Swap the base URL and path in 1 line.
 
