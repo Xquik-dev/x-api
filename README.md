@@ -15,7 +15,7 @@ Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
@@ -129,8 +129,8 @@ Xquik and marketplace listings carry no free tier.
 
 | Provider | Tweet read pricing | Monthly commitment | Empty search billing | Status and access |
 | --- | --- | --- | --- | --- |
-| Xquik | USD 0.00015 PAYG (USD 0.15 per 1,000), down to USD 0.119 per 1,000 on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | 0 credits | Live. Public reads run on Xquik's own infrastructure with 1 API key, 8 SDKs, CLI, and remote MCP |
-| Official X API pay-per-use | USD 0.005 per post read (USD 5.00 per 1,000), USD 0.010 per user or follower | None, up to 3,000,000 monthly post reads before Enterprise | Per-resource billing | Live on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) (verified 2026-12-21). Requires an X (Twitter) developer account |
+| Xquik | USD 0.00015 per result PAYG, down to USD 0.00012 per result on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | 0 credits | Live. Public reads run on Xquik's own infrastructure with 1 API key, 8 SDKs, CLI, and remote MCP |
+| Official X API pay-per-use | USD 0.005 per post read, USD 0.010 per user or follower | None, up to 3,000,000 monthly post reads before Enterprise | Per-resource billing | Live on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) (verified 2026-12-21). Requires an X (Twitter) developer account |
 | Official X API Basic (legacy tier) | Fixed monthly bundle | USD 200 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits ([Basic notice](https://devcommunity.x.com/t/266305)) |
 | Official X API Pro (legacy tier) | Fixed monthly bundle | USD 5,000 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits ([Pro notice](https://devcommunity.x.com/t/273255)) |
 | TwitterAPI.io | Previously USD 0.00015 per tweet | Discontinued | Previously USD 0.00015 minimum per empty call | Permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`) |
@@ -153,10 +153,10 @@ On that date, a tweet read cost 33 times less on Xquik, and a follower read cost
 
 | Plan or operation | Price or credit cost | Effective rate | Notes |
 | --- | --- | --- | --- |
-| Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit, or USD 0.15 per 1,000 | Credits never expire. |
-| Starter plan | USD 20 a month for 140,000 credits | USD 0.143 per 1,000 | Saves 4% versus PAYG. Unused credits carry over. |
-| Pro plan | USD 99 a month for 770,000 credits | USD 0.129 per 1,000 | Saves 14% versus PAYG. Unused credits carry over. |
-| Business plan | USD 199 a month for 1.67M credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over. |
+| Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit | Credits never expire. |
+| Starter plan | USD 20 a month for 140,000 credits | USD 0.000143 per result | Saves 4% versus PAYG. Unused credits carry over. |
+| Pro plan | USD 99 a month for 770,000 credits | USD 0.000129 per result | Saves 14% versus PAYG. Unused credits carry over. |
+| Business plan | USD 199 a month for 1.67M credits | USD 0.00012 per result | Saves 20% versus PAYG. Unused credits carry over. |
 | Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. Articles cost 5 credits. AI post analysis costs 2. |
 | Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, deletes, and direct messages. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |

@@ -38,8 +38,8 @@ Dollar prices use the pay-as-you-go rate.
 | Plan | Price | Monthly credits | Price per credit |
 | --- | --- | --- | --- |
 | Pay as you go | $10 first funding | Bought as needed | $0.00015 |
-| Starter | $20 per month | 140,000 | $0.00014 |
-| Pro | $99 per month | 770,000 | $0.00013 |
+| Starter | $20 per month | 140,000 | $0.000143 |
+| Pro | $99 per month | 770,000 | $0.000129 |
 | Business | $199 per month | 1,670,000 | $0.00012 |
 
 Monthly plans start at $20 and save up to 20% over top-ups. Top-ups start at
