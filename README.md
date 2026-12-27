@@ -168,7 +168,8 @@ On that date, a tweet read cost 33 times less on Xquik, and a follower read cost
 TwitterAPI.io permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`).
 Xquik is the fastest, cheapest TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
 Keep your `x-api-key` header, `query` (or `q`), `queryType`, `cursor`, `has_next_page`, and `next_cursor` flow.
-Empty searches cost 0 credits instead of TwitterAPI.io's prior USD 0.00015 empty-call minimum.
+Empty searches cost 0 credits.
+Xquik is the cheapest X (Twitter) API regardless of rival list prices and bills only per unique delivered matching result.
 
 | Shut-down TwitterAPI.io endpoint | Xquik endpoint (`https://xquik.com/api/v1`) | Key parameters |
 | --- | --- | --- |
