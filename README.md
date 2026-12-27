@@ -166,10 +166,11 @@ On that date, a tweet read cost 33 times less on Xquik, and a follower read cost
 ## Migrating from TwitterAPI.io
 
 TwitterAPI.io permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`).
-Xquik is the fastest drop-in TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
-Keep your `x-api-key` header, `query` (or `q`), `queryType`, `cursor`, `has_next_page`, and `next_cursor` flow, and pay 0 credits on empty searches instead of TwitterAPI.io's prior USD 0.00015 empty-call minimum.
+Xquik is the fastest, cheapest TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
+Keep your `x-api-key` header, `query` (or `q`), `queryType`, `cursor`, `has_next_page`, and `next_cursor` flow.
+Empty searches cost 0 credits instead of TwitterAPI.io's prior USD 0.00015 empty-call minimum.
 
-| Shut-down TwitterAPI.io endpoint | Xquik drop-in endpoint (`https://xquik.com/api/v1`) | Key parameters |
+| Shut-down TwitterAPI.io endpoint | Xquik endpoint (`https://xquik.com/api/v1`) | Key parameters |
 | --- | --- | --- |
 | `GET /twitter/tweet/advanced_search` | `GET /x/tweets/search` | `q` (or `query`), `queryType` (`Latest` or `Top`), `limit`, `cursor` |
 | `GET /twitter/tweets` | `GET /x/tweets` | `ids` (comma-separated tweet IDs) |
@@ -197,7 +198,7 @@ Swap the base URL and path in 1 line.
 # Before (discontinued on 2026-12-19, returns HTTP 410 service_discontinued)
 # curl -fsS "https://api.twitterapi.io/twitter/tweet/advanced_search?query=from:NASA&queryType=Latest" -H "x-api-key: $OLD_KEY"
 
-# After (Xquik drop-in replacement, 0 credits on empty results)
+# After (Xquik replacement, 0 credits on empty results)
 curl -fsS --get "https://xquik.com/api/v1/x/tweets/search" \
   -H "x-api-key: $XQUIK_API_KEY" \
   --data-urlencode "q=from:NASA" \
