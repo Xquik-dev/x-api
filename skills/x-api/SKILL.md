@@ -239,15 +239,17 @@ URL. `POST /webhooks` returns the signing secret once. Tell the developer it
 is shown once. The setup code stores it right away in a secret manager or
 `XQUIK_WEBHOOK_SECRET`. Xquik signs each delivery with
 HMAC-SHA256. The receiver verifies the signature before it parses the body.
-An active monitor costs $0.0045 per hour, events & deliveries included. See
+An active account or post monitor costs $0.006 per hour, and an active keyword
+monitor costs $0.009 per hour, events and deliveries included. See
 [monitors and webhooks](references/monitors-webhooks.md).
 
 ## Estimate cost
 
 Before you write a paged read or a monitor, name the unit price first. A
-tweet or a profile costs $0.00015. A monitor costs $0.0045 per hour. Then give
-the ceiling in rows, credits & dollars. Give all 3 for each period you quote,
-such as a day & a month.
+tweet or a profile costs $0.00015. An account or post monitor costs $0.006 per
+hour, and a keyword monitor costs $0.009 per hour. Then give the ceiling in
+rows, credits & dollars. Give all 3 for each period you quote, such as a day &
+a month.
 
 - Pay-as-you-go top-ups start at $10 for 66,666 credits, at $0.00015 per
   delivered, unique, filter-matching result.
@@ -266,8 +268,10 @@ such as a day & a month.
   $0.0015.
 - A write that signs in to X adds 10 credits. Xquik refunds them if sign-in
   fails.
-- Monitors cost 30 credits per active monitor-hour, or $0.0045 per hour. The
-  charge stops when the developer pauses or deletes the monitor.
+- Account and post monitors cost 40 credits per active monitor-hour, or $0.006
+  per hour, and keyword monitors cost 60 credits per active monitor-hour, or
+  $0.009 per hour. The charge stops when the developer pauses or deletes the
+  monitor.
 - For bulk extraction jobs, the code calls `POST /extractions/estimate` first
   & stops when `allowed` is `false`.
 

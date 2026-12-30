@@ -25,9 +25,11 @@ webhook.
 
 ## Cost
 
-- An active monitor costs 30 credits per hour, so $0.0045.
+- An active account or post monitor costs 40 credits per hour, so $0.006. An
+  active keyword monitor costs 60 credits per hour, so $0.009.
 - That price includes its events & webhook deliveries.
-- Creating a monitor needs 30 available credits.
+- Creating an account or post monitor needs 40 available credits, and creating
+  a keyword monitor needs 60 available credits.
 - The username lookup of an account monitor is free.
 - Reading stored events & managing webhooks cost nothing.
 - A paused or deleted monitor costs nothing.
