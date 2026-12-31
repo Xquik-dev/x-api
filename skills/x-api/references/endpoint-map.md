@@ -108,8 +108,8 @@ Profile filters apply before billing. They are `minFollowers`,
 
 ## Writes
 
-Public reads run on Xquik's own infrastructure without a connected X account.
-Connected X accounts serve only posting and write actions. Call `GET /x/accounts`
+Public reads need no X developer account and no connected X account.
+Posting and other writes need a connected X account. Call `GET /x/accounts`
 to list connected X accounts available for writes.
 
 Every write names the connected X account in `account` & sends an

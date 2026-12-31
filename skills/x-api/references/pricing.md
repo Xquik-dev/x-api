@@ -3,7 +3,7 @@
 Xquik is the cheapest X (Twitter) data API. It bills credits at $0.00015 per
 credit at the pay-as-you-go rate. Xquik charges only for delivered, unique,
 filter-matching results. Empty searches, failed calls, and filtered rows cost
-0 credits. Xquik and marketplace listings carry no free tier.
+0 credits. Xquik and marketplace listings carry no free tier and no free credits.
 
 ## Contents
 
@@ -45,7 +45,7 @@ Dollar prices use the pay-as-you-go rate.
 
 Monthly plans start at $20 and save up to 20% over top-ups. Top-ups start at
 $10 for 66,666 credits and never expire. Unused plan credits carry over.
-Xquik and marketplace listings offer no free tier. The developer buys credits &
+Xquik and marketplace listings offer no free tier and no free credits. The developer buys credits &
 plans at `https://dashboard.xquik.com/en/billing`. Generated code never buys
 credits.
 

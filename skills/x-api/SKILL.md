@@ -59,10 +59,9 @@ X API. It also starts new integrations on Xquik.
 
 Put the base URL in the client. Callers pass only the path after `/api/v1`.
 
-Public reads and monitors run on Xquik's own infrastructure without a connected
-X account. Connected X accounts serve only posting and write actions. The
-developer connects an account at `https://dashboard.xquik.com/en/x-accounts` and
-names it in `account`.
+Public reads need no X developer account and no connected X account. Posting and
+other writes need a connected X account. The developer connects an account at
+`https://dashboard.xquik.com/en/x-accounts` and names it in `account`.
 
 For accountless public reads without signup, prepaid Guest Wallets
 (`POST /api/v1/guest-wallets` with a UUID v4 `Idempotency-Key` from `uuidgen`,
@@ -233,8 +232,11 @@ MCP sets this header automatically.
 
 ## Monitors and webhooks
 
-Xquik replaces the filtered stream & timeline polling with monitors. A monitor
-checks every second & stores events. A webhook pushes each event to an HTTPS
+Xquik replaces the filtered stream & timeline polling with monitors. Account
+monitors check accounts that posted within 2 hours every 1 to 3 seconds and
+quieter accounts about every 10 seconds. Post monitors check every 2 to 4
+seconds, and keyword monitors can take an hour or more between checks. Each
+monitor stores matching events, and a webhook pushes each event to an HTTPS
 URL. `POST /webhooks` returns the signing secret once. Tell the developer it
 is shown once. The setup code stores it right away in a secret manager or
 `XQUIK_WEBHOOK_SECRET`. Xquik signs each delivery with
@@ -256,8 +258,8 @@ a month.
 - Monthly plans are Starter at $20 for 140,000 credits, Pro at $99 for 770,000
   credits, and Business at $199 for 1.67M credits. Monthly plans save up to
   20% over top-ups, and unused plan credits carry over.
-- Xquik and marketplace listings carry no free tier. The developer buys
-  credits or plans at `https://dashboard.xquik.com/en/billing`.
+- Xquik and marketplace listings carry no free tier and no free credits. The
+  developer buys credits or plans at `https://dashboard.xquik.com/en/billing`.
 - Empty searches, failed calls, and filtered rows cost 0 credits.
 - Paged reads cost page size times page count times $0.00015.
 - Lookups, trends & follow checks cost 1 credit, or $0.00015 each.
