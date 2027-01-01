@@ -268,8 +268,9 @@ a month.
 - Writes cost 30 credits per text tweet or post, or $0.0045, plus 2 credits
   per started MB of media. A like, repost, follow, or DM costs 10 credits, or
   $0.0015.
-- A write that signs in to X adds 10 credits. Xquik refunds them if sign-in
-  fails.
+- A write can require up to 2 fresh X sign-ins at 10 credits each. Xquik
+  refunds a failed sign-in, while a completed sign-in stays charged in
+  `billing.signInCredits` even if X refuses the write.
 - Account and post monitors cost 40 credits per active monitor-hour, or $0.006
   per hour, and keyword monitors cost 60 credits per active monitor-hour, or
   $0.009 per hour. The charge stops when the developer pauses or deletes the

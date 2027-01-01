@@ -29,7 +29,7 @@ Dollar prices use the pay-as-you-go rate.
 | A tweet or a reply, text only | 30 per call | $0.0045 per call |
 | Media on a tweet | 2 per started MB | $0.0003 per started MB |
 | A like, bookmark, repost, follow, block, mute, DM, delete, or media upload | 10 per call | $0.0015 per call |
-| Sign-in a write needs, refunded if it fails | 10 per sign-in | $0.0015 per sign-in |
+| Fresh X sign-in a write needs. Xquik refunds a failed sign-in, while a completed sign-in stays charged in `billing.signInCredits` even if X refuses the write. | 10 per sign-in, up to 2 sign-ins per write | $0.0015 per sign-in |
 | An active account or post monitor | 40 per hour | $0.006 per hour |
 | An active keyword monitor | 60 per hour | $0.009 per hour |
 | Empty, failed, or filtered calls, estimates, stored events, webhook management & account status | 0 | Free |
