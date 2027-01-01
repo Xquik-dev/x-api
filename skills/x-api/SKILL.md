@@ -55,7 +55,7 @@ X API. It also starts new integrations on Xquik.
 | Key source | `XQUIK_API_KEY` environment variable |
 | Bodies | JSON |
 | IDs | Strings. A user endpoint takes a user ID or a username |
-| Rate limits | 500 reads per second, 6,000 changes per minute, 120 X (Twitter) actions per minute |
+| Rate limits | 500 reads per second and 6,000 changes per minute per account, including connected X write actions |
 
 Put the base URL in the client. Callers pass only the path after `/api/v1`.
 
