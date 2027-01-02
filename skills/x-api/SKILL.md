@@ -166,7 +166,10 @@ endpoint.
 - A restart reads rows again, and Xquik bills them again. Count every request
   toward the page bound.
 - `GET /x/tweets/search` takes `limit`, 1 to 10,000, default 20. Timelines,
-  followers & following take `pageSize`, 1 to 300.
+  replies, quotes, and list tweets take `pageSize`, 1 to 10,000 in automatic
+  mode (1 to 100 standard, default 20). Followers, following, and list members
+  or followers take `pageSize`, 1 to 10,000 in automatic mode (1 to 200
+  standard, default 200).
 
 ## Handle errors
 

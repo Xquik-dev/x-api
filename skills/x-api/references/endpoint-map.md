@@ -33,9 +33,9 @@ A tweets page holds `tweets`, `has_next_page` & `next_cursor`.
 | `GET /2/tweets/search/recent`, `GET /2/tweets/search/all` | `GET /x/tweets/search` | `q` (required), `queryType` (`Latest` default, or `Top`), `limit` (1 to 10,000, default 20), `cursor`, filters below | Tweets page |
 | `GET /2/tweets/:id` | `GET /x/tweets/{id}` | Tweet ID or tweet URL | `tweet`, `author` |
 | `GET /2/tweets?ids=` | `GET /x/tweets?ids=` | Up to 100 comma-separated tweet IDs | `tweets` |
-| `GET /2/tweets/:id/quote_tweets` | `GET /x/tweets/{id}/quotes` | `pageSize` (1 to 300), `cursor` | Tweets page |
-| Search with `conversation_id:` | `GET /x/tweets/{id}/replies` | `pageSize` (1 to 300), `sort` (`relevance`, `latest`, `oldest`, `likes`), `cursor` | Tweets page |
-| Search with `conversation_id:` | `GET /x/tweets/{id}/thread` | `pageSize` (1 to 100), `cursor` | Tweets page |
+| `GET /2/tweets/:id/quote_tweets` | `GET /x/tweets/{id}/quotes` | `pageSize` (1 to 10,000 automatic, 1 to 100 standard, default 20), `cursor` | Tweets page |
+| Search with `conversation_id:` | `GET /x/tweets/{id}/replies` | `pageSize` (1 to 10,000 automatic, 1 to 100 standard, default 20), `sort` (`relevance`, `latest`, `oldest`, `likes`), `cursor` | Tweets page |
+| Search with `conversation_id:` | `GET /x/tweets/{id}/thread` | `pageSize` (up to 10,000, default 20), `cursor` | Tweets page |
 | `GET /2/tweets/:id/retweeted_by` | `GET /x/tweets/{id}/retweeters` | `pageSize` (1 to 200), `cursor` | Users page |
 
 Search filters are named query parameters. Send only the ones the application
@@ -74,10 +74,10 @@ A users page holds `users`, `has_next_page` & `next_cursor`.
 | --- | --- | --- | --- |
 | `GET /2/users/:id`, `GET /2/users/by/username/:username` | `GET /x/users/{id}` | User ID or username | Profile object |
 | `GET /2/users?ids=`, `GET /2/users/by?usernames=` | `GET /x/users/batch` | `ids` or `usernames`, up to 100, not both | `users` |
-| `GET /2/users/search` | `GET /x/users/search` | `q` (required), `pageSize` (1 to 100), `cursor` | Users page |
-| `GET /2/users/:id/tweets` | `GET /x/users/{id}/tweets` | `pageSize` (1 to 300, default 20), `sinceTime`, `untilTime`, `includeReplies` (default `false`), `cursor` | Tweets page |
-| `GET /2/users/:id/mentions` | `GET /x/users/{id}/mentions` | `pageSize` (1 to 100), `sinceTime`, `untilTime`, `cursor` | Tweets page |
-| `GET /2/users/:id/followers` | `GET /x/users/{id}/followers` | `pageSize` (1 to 300, default 200), `cursor`, profile filters | Users page |
+| `GET /2/users/search` | `GET /x/users/search` | `q` (required), `pageSize` (up to 10,000, default 20), `cursor` | Users page |
+| `GET /2/users/:id/tweets` | `GET /x/users/{id}/tweets` | `pageSize` (1 to 10,000 automatic, 1 to 100 standard, default 20), `sinceTime`, `untilTime`, `includeReplies` (default `false`), `cursor` | Tweets page |
+| `GET /2/users/:id/mentions` | `GET /x/users/{id}/mentions` | `pageSize` (up to 10,000, default 20), `sinceTime`, `untilTime`, `cursor` | Tweets page |
+| `GET /2/users/:id/followers` | `GET /x/users/{id}/followers` | `pageSize` (1 to 10,000 automatic, 1 to 200 standard, default 200), `cursor`, profile filters | Users page |
 | `GET /2/users/:id/following` | `GET /x/users/{id}/following` | Same as followers | Users page |
 
 Profile filters apply before billing. They are `minFollowers`,
@@ -88,9 +88,9 @@ Profile filters apply before billing. They are `minFollowers`,
 
 | Official X API v2 | Xquik | Inputs | Output |
 | --- | --- | --- | --- |
-| `GET /2/lists/:id/tweets` | `GET /x/lists/{id}/tweets` | `pageSize` (1 to 300), `cursor` | Tweets page |
-| `GET /2/lists/:id/members` | `GET /x/lists/{id}/members` | `pageSize` (1 to 300), `cursor` | Users page |
-| `GET /2/lists/:id/followers` | `GET /x/lists/{id}/followers` | `pageSize` (1 to 300), `cursor` | Users page |
+| `GET /2/lists/:id/tweets` | `GET /x/lists/{id}/tweets` | `pageSize` (1 to 10,000 automatic, 1 to 100 standard, default 20), `cursor` | Tweets page |
+| `GET /2/lists/:id/members` | `GET /x/lists/{id}/members` | `pageSize` (1 to 10,000 automatic, 1 to 200 standard, default 200), `cursor` | Users page |
+| `GET /2/lists/:id/followers` | `GET /x/lists/{id}/followers` | `pageSize` (1 to 10,000 automatic, 1 to 200 standard, default 200), `cursor` | Users page |
 | `GET /2/spaces/:id` | `GET /x/spaces/{id}` | Space ID | `space` |
 | `GET /2/spaces/search` | `GET /x/spaces/search` | `q` (required), `pageSize` (1 to 100), `cursor` | `spaces`, `has_next_page`, `next_cursor` |
 | `GET /2/trends/by/woeid/:woeid` | `GET /x/trends` | `woeid` (default 1, worldwide), `count` (1 to 50, default 30) | `trends`, `count`, `woeid` |
