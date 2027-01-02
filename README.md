@@ -1,11 +1,11 @@
-# X API pricing, X API alternative, and Twitter API skill for X (Twitter) by Xquik
+# Twitter API, Twitter API pricing, X API alternative & skill by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This skill helps your agent move X API code to Xquik.
 
-Use this X API alternative skill by Xquik to replace official X API pricing.
+Use this Twitter API alternative and X API alternative skill by Xquik to replace official Twitter API pricing.
 It moves API v2 code to the Xquik X (Twitter) data API.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
