@@ -13,6 +13,8 @@ Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
 
+Moving from TwitterAPI.io? Point direct requests to `https://xquik.com` with your Xquik `X-API-Key` header. 40 read, filter, and monitor calls work unchanged at $0.15 for 1,000 posts, and empty answers cost nothing. 44 calls return `501` at 0 credits for X-login writes, direct messages, and the WebSocket. To write posts today, connect an X account and call `POST /api/v1/x/tweets`. See the [TwitterAPI.io migration guide](https://docs.xquik.com/guides/migrate-from-twitterapi-io).
+
 <!-- trust:win:start -->
 
 The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
