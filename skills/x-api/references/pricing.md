@@ -1,6 +1,6 @@
 # X (Twitter) API Pricing & Cost Estimates
 
-Xquik is the cheapest X (Twitter) data API. It bills credits at $0.00015 per
+Xquik is a pay-per-result X (Twitter) data API. It bills credits at $0.00015 per
 credit at the pay-as-you-go rate. Xquik charges only for delivered, unique,
 filter-matching results. Empty searches, failed calls, and filtered rows cost
 0 credits. Xquik and marketplace listings carry no free tier and no free credits.

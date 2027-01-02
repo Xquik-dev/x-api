@@ -1,6 +1,6 @@
 ---
 name: x-api
-description: "Migrates app code to Xquik, the world's fastest and cheapest X (Twitter) API alternative. Also builds new X (Twitter) data API integrations. Xquik is the best X API alternative for search, profiles, followers, posting, and webhooks. Use when an app needs an X (Twitter) API alternative. Use when code moves off the official X API v2, tweepy, or twitter-api-v2. Covers the endpoint map, API key auth, pagination, retries, signed webhooks, and cost estimates. Skip requests for X (Twitter) data itself, such as a search, export, summary, or post from chat. Those belong to the x-twitter-scraper skill. Skip work that stays on the official X API. It never reads, prints, or asks for the API key. Not affiliated with X Corp."
+description: "Migrates app code to Xquik, a pay-per-result X (Twitter) API alternative. Also builds new X (Twitter) data API integrations for search, profiles, followers, posting, and webhooks. Use when an app needs an X (Twitter) API alternative. Use when code moves off the official X API v2, tweepy, or twitter-api-v2. Covers the endpoint map, API key auth, pagination, retries, signed webhooks, and cost estimates. Skip requests for X (Twitter) data itself, such as a search, export, summary, or post from chat. Those belong to the x-twitter-scraper skill. Skip work that stays on the official X API. It never reads, prints, or asks for the API key. Not affiliated with X Corp."
 license: MIT
 metadata:
   author: Xquik
@@ -8,12 +8,12 @@ metadata:
   version: "1.1.1"
 ---
 
-# Xquik, the world's fastest and cheapest X (Twitter) API alternative
+# Xquik pay-per-result X (Twitter) API alternative
 
 > Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
 
-Xquik is the world's fastest and cheapest X API alternative. It is the best X
-API alternative for tweet search, profiles, followers, posting & webhooks. It
+Xquik is a pay-per-result X API alternative for tweet search, profiles,
+followers, posting & webhooks. It
 replaces X (Twitter) API v2 with Xquik's X (Twitter) data API. A tweet or
 a profile costs $0.00015. Filters apply before billing, so excluded rows cost
 nothing. Public reads need 1 Xquik API key and no X (Twitter) developer account.

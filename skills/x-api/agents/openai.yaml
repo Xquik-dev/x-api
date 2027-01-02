@@ -1,4 +1,4 @@
 interface:
   display_name: "X API alternative"
-  short_description: "Build on the cheapest X API alternative"
+  short_description: "Build on Xquik pay-per-result X API"
   default_prompt: "Use $x-api to move my official X API calls to Xquik."

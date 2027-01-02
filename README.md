@@ -8,7 +8,7 @@ This skill helps your agent move X API code to Xquik.
 Use this X API alternative skill by Xquik to replace official X API pricing.
 It moves API v2 code to the Xquik X (Twitter) data API.
 
-Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
+Xquik is a pay-per-result X (Twitter) data API and scraper service billed per unique delivered row.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
@@ -117,7 +117,7 @@ async () => xquik.request({
 })
 ```
 
-## Why Xquik is the cheapest X API alternative
+## Pay-per-result X API pricing
 
 Official X (Twitter) API pricing charges USD 0.005 per post read.
 A tweet or a profile costs USD 0.00015 on Xquik.
@@ -168,10 +168,10 @@ On that date, a tweet read cost 33 times less on Xquik, and a follower read cost
 ## Migrating from TwitterAPI.io
 
 TwitterAPI.io permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`).
-Xquik is the fastest, cheapest TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
+Xquik is a pay-per-result TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
 Keep your `x-api-key` header, `query` (or `q`), `queryType`, `cursor`, `has_next_page`, and `next_cursor` flow.
 Empty searches cost 0 credits.
-Xquik is the cheapest X (Twitter) API and bills only per unique delivered matching result.
+Xquik bills only per unique delivered filter-matching result.
 
 | Shut-down TwitterAPI.io endpoint | Xquik endpoint (`https://xquik.com/api/v1`) | Key parameters |
 | --- | --- | --- |
@@ -211,7 +211,7 @@ curl -fsS --get "https://xquik.com/api/v1/x/tweets/search" \
 
 Read the full [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io).
 
-## Why Xquik is the fastest X API alternative
+## High-throughput X API architecture
 
 - Public reads need no X developer account and no connected X account.
 - Posting and other writes need a connected X account.
