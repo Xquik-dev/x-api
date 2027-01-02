@@ -16,7 +16,7 @@ Xquik is the world's fastest and cheapest X API alternative. It is the best X
 API alternative for tweet search, profiles, followers, posting & webhooks. It
 replaces X (Twitter) API v2 with Xquik's X (Twitter) data API. A tweet or
 a profile costs $0.00015. Filters apply before billing, so excluded rows cost
-nothing. Public reads need 1 Xquik API key and no X (Twitter) developer account.
+nothing. Reads need 1 Xquik API key and no X (Twitter) developer account.
 
 This skill writes application code. It moves an integration off the official
 X API. It also starts new integrations on Xquik.
@@ -59,11 +59,11 @@ X API. It also starts new integrations on Xquik.
 
 Put the base URL in the client. Callers pass only the path after `/api/v1`.
 
-Public reads need no X developer account and no connected X account. Posting and
+Reads need no X developer account and no connected X account. Posting and
 other writes need a connected X account. The developer connects an account at
 `https://dashboard.xquik.com/en/x-accounts` and names it in `account`.
 
-For accountless public reads without signup, prepaid Guest Wallets
+For accountless reads without signup, prepaid Guest Wallets
 (`POST /api/v1/guest-wallets` with a UUID v4 `Idempotency-Key` from `uuidgen`,
 USD 10 to USD 250) cover search, timelines, and eligible paid reads. Direct MPP
 HTTP 402 (Tempo USDC) covers only the 21 fixed-price `x-payment-info` GET routes

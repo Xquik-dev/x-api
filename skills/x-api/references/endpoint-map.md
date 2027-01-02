@@ -108,7 +108,7 @@ Profile filters apply before billing. They are `minFollowers`,
 
 ## Writes
 
-Public reads need no X developer account and no connected X account.
+Reads need no X developer account and no connected X account.
 Posting and other writes need a connected X account. Call `GET /x/accounts`
 to list connected X accounts available for writes.
 
