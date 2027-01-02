@@ -27,6 +27,9 @@ webhook.
 
 - An active account or post monitor costs 40 credits per hour, so $0.006. An
   active keyword monitor costs 60 credits per hour, so $0.009.
+- Active account monitors check accounts that posted within 2 hours every 1 to 3
+  seconds and quieter accounts about every 10 seconds. Post monitors check every
+  2 to 4 seconds, and keyword searches can take an hour or more between checks.
 - That price includes its events & webhook deliveries.
 - Creating an account or post monitor needs 40 available credits, and creating
   a keyword monitor needs 60 available credits.
